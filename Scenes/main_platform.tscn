@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://df0jn1okh4ywq"]
 
 [ext_resource type="Script" uid="uid://c0sm0b63r4uvu" path="res://Scripts/player.gd" id="1_4pq8i"]
-[ext_resource type="PackedScene" uid="uid://c85xac4xvkrn5" path="res://Models/GLB format/animal-cat.glb" id="2_l4awx"]
+[ext_resource type="PackedScene" uid="uid://c85xac4xvkrn5" path="res://kenny_animals/GLB format/animal-cat.glb" id="2_l4awx"]
+[ext_resource type="Script" uid="uid://cy061i20d646b" path="res://Scripts/platform_generation.gd" id="3_hpnvh"]
+[ext_resource type="Texture2D" uid="uid://cl30ug0h61psg" path="res://Skyboxes/skybox-day.png" id="4_4o73v"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2uj4b"]
 radius = 0.16879272
 height = 0.33758545
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_464mp"]
+panorama = ExtResource("4_4o73v")
+
+[sub_resource type="Sky" id="Sky_j43ja"]
+sky_material = SubResource("PanoramaSkyMaterial_464mp")
+
+[sub_resource type="Environment" id="Environment_hpnvh"]
+background_mode = 2
+sky = SubResource("Sky_j43ja")
+volumetric_fog_density = 0.0
+volumetric_fog_emission_energy = 18.75
 
 [node name="MainPlatform" type="Node3D" unique_id=900443449]
 
@@ -32,7 +46,8 @@ fov = 57.2
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2125590687]
 transform = Transform3D(1, 0, 0, 0, 0.17496222, 0.98457515, 0, -0.98457515, 0.17496222, 0, 0.9285458, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=408339990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6371655)
-use_collision = true
-size = Vector3(1, 0.09863281, 0.5998535)
+[node name="PlatformGeneration" type="Node" parent="." unique_id=1816526972]
+script = ExtResource("3_hpnvh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=536468592]
+environment = SubResource("Environment_hpnvh")

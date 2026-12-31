@@ -8,6 +8,7 @@ const MAX_CHARGE = 5
 var charge = 2.0
 var is_charging = false
 
+@onready var platform_generate = get_node("../PlatformGeneration")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -19,6 +20,7 @@ func _physics_process(delta: float) -> void:
 		is_charging = true
 		charge = 2.0
 	
+	# holding jump
 	if Input.is_action_pressed("Jump") and is_charging:
 		charge += 2.5 * delta
 		charge = min(charge, MAX_CHARGE)
@@ -27,12 +29,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("Jump") and is_on_floor():	
 		velocity.y = charge
 		velocity.z = 2
-		print("Forward", velocity.z) # for debugging
+		print("Forward" , velocity.z) # for debugging
 		charge = 2.0
 		is_charging = false
 		
 	if is_on_floor() and not is_charging:
 		velocity.z = move_toward(velocity.z, 0, 20 * delta)
+		platform_generate.generate()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
