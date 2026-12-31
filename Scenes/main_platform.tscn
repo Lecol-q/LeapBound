@@ -10,6 +10,7 @@ height = 0.33758545
 [node name="MainPlatform" type="Node3D" unique_id=900443449]
 
 [node name="StartingPlatform" type="CSGBox3D" parent="." unique_id=741624572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7632152)
 use_collision = true
 size = Vector3(1.8271484, 0.1015625, 2.1032715)
 
@@ -26,12 +27,12 @@ shape = SubResource("CapsuleShape3D_2uj4b")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2080939190]
 transform = Transform3D(-0.70418984, 0.36316, -0.6101078, 0.052471146, 0.8835609, 0.4653675, 0.7080703, 0.29569402, -0.64125, -2.0967913, 2.448232, -2.1526341)
-fov = 47.8
+fov = 57.2
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2125590687]
 transform = Transform3D(1, 0, 0, 0, 0.17496222, 0.98457515, 0, -0.98457515, 0.17496222, 0, 0.9285458, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=408339990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.3743267)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6371655)
 use_collision = true
-size = Vector3(1, 0.09863281, 1)
+size = Vector3(1, 0.09863281, 0.5998535)
