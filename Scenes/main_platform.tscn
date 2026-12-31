@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://df0jn1okh4ywq"]
 
-[ext_resource type="Script" uid="uid://c0sm0b63r4uvu" path="res://player.gd" id="1_7tx0a"]
+[ext_resource type="Script" uid="uid://c0sm0b63r4uvu" path="res://Scripts/player.gd" id="1_4pq8i"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_whjx1"]
 radius = 0.08203125
@@ -18,7 +18,7 @@ size = Vector3(2.8710938, 0.1015625, 2.9560547)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=905852045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01988668, 0)
-script = ExtResource("1_7tx0a")
+script = ExtResource("1_4pq8i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=348496397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62973404, 0)
